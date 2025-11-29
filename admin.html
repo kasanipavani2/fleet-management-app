@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Page</title>
+    <style>
+        body{
+            display:flex;
+            font-family: sans-serif;
+        }
+        .container{
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 20px;
+            padding: 20px;
+        }
+        .sidebar{
+            padding:20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 300px;
+        }
+        form label{
+            display: block;
+            margin-top: 10px;
+        }
+        form input,form select,form button{
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            box-sizing: border-box;
+        }
+        form input[type="checkbox"]{
+            width: auto;
+            margin-bottom: 10px;
+        }
+
+        .main-content{
+            padding: 20px;
+            /* display: grid;
+            grid-template-columns: repeat;
+            gap: 20px; */
+            flex-grow: 1;
+        }
+        .card{
+            border: 1px solid;
+            padding: 15px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px;
+        
+        }
+        .card h3{
+            margin-top: 0;
+
+        }
+        .card button{
+            margin-top: 10px;
+            margin-right: 5px;
+        }
+        .navbar { display: flex; gap: 10px; padding: 10px; background: #f4f4f4; }
+        .vehicle-card { border: 1px solid #ccc; padding: 10px; margin: 10px; }
+        .hidden { display: none; }
+        
+
+        
+    </style>
+    
+</head>
+<body>
+    <div class="navbar">
+        <label for="category-filter">Category:</label>
+        <select id="category-filter">
+            <option value="All">All</option>
+            <option value="Auto">Auto</option>
+            <option value="Car">Car</option>
+            <option value="Truck">Truck</option>
+            <option value="Bus">Bus</option>
+        </select>
+        <label for="availability-filter">Availability:</label>
+        <select id="availability-filter">
+            <option value="All">All</option>
+            <option value="Available">Available</option>
+            <option value="Unavailable">Unavailable</option>
+        </select>
+        <button id="clear-filter">Clear Filter</button>
+    </div>
+    <aside class="sidebar">
+        <h2>Fleet form</h2>
+        <form id="fleetform">
+            Reg No of Vehicle :<input type="text" id="regNo" required><br>
+            <label for="category">Category:</label>
+            <select id="category" required>
+                <option value="Auto">Auto</option>
+                <option value="Car">Car</option>
+                <option value="Truck">Truck</option>
+                <option value="Bus">Bus</option>
+            </select><br>
+            Driver Name :<input type="text" id="driverName" required>
+            <label for="isAvailable">Is Available :</label>
+            <select id="isAvailable required">
+                <option value="Available">Available</option>
+                <option value="Unavailable">Unavailable</option>
+            </select><br>
+            <button type="submit" id="addFleet" onclick="verification()" >Add Fleet</button>
+        </form>
+        
+    </aside>
+
+    <main class="main-content">
+        <div class="card-container" id="card-container">
+
+        </div>
+    </main>
+    <script src="script.js"></script>
+
+
+
+</body>
+</html>
